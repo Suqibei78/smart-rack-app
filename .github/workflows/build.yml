@@ -2,6 +2,7 @@ name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
+    permissions: { contents: write }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,3 +13,5 @@ jobs:
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: smart-rack-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+      - uses: softprops/action-gh-release@v2
+        with: { tag_name: v1.0, name: 智能快递暂存柜 v1.0, files: app/build/outputs/apk/debug/app-debug.apk }
